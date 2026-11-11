@@ -469,6 +469,12 @@
 		qcom,primary;
 	};
 
+	qcom,test-msi {
+		compatible = "qcom,msi-test";
+		msi-parent = <&gic_its 0x0>;
+		qcom,msi-test-64;
+	};
+
 	qcom,gh-qtimer@17C25000 {
 		compatible = "qcom,gh-qtmr";
 		reg = <0x0 0x17C25000 0x0 0x1000>;
@@ -476,6 +482,12 @@
 		interrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "qcom,qtmr-intr";
 		qcom,primary;
+	};
+
+	named_dmabuf_qcipc_gvm: named_dmabuf_qcipc_gvm {
+		compatible = "qcom,named-dmabuf";
+		instance-name = "qcipc_gvm";
+		memory-region = <&qcipc_gvm_mem>;
 	};
 };
 
@@ -548,6 +560,7 @@
 	dice_vm_0_mem: dice_vm_0_mem@8083F000 {
 		no-map;
 		reg = <0x0 0x8083F000 0x0 0x1000>;
+		qcom,is-shared;
 		gunyah-label = <0x67>;
 	};
 
